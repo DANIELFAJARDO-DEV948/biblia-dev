@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="crema">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Santa Biblia RVR1960</title>
+  
+  <!-- Tipografías elegantes estilo editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- PWA y Pantalla de Inicio -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#F5EFE6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="apple-touch-icon" href="img/icono.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- PANTALLA DE PORTADA INICIAL -->
+  <section id="portada" class="portada-screen">
+    <div class="portada-overlay"></div>
+    <img src="img/portada.jpg" alt="Portada Biblia" class="portada-bg" onerror="this.style.display='none'" />
+    
+    <div class="portada-content">
+      <span class="portada-subtitulo">EDICIÓN ESPECIAL</span>
+      <h1 class="portada-titulo">Santa Biblia</h1>
+      <p class="portada-version">Reina-Valera 1960</p>
+      <div class="portada-divider"></div>
+      <p class="portada-dedicatoria">«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.»<br><small>Salmos 119:105</small></p>
+      
+      <button id="btn-comenzar" class="btn-principal">
+        Comenzar lectura
+      </button>
+    </div>
+  </section>
+
+  <!-- APLICACIÓN PRINCIPAL DE LECTURA -->
+  <main id="app-lectura" class="app-container oculto">
+    
+    <!-- Barra Superior -->
+    <header class="top-bar">
+      <button id="btn-ver-portada" class="icon-btn" title="Volver a portada">📖</button>
+      <div class="titulo-actual" id="indicador-ubicacion">Génesis 1</div>
+      
+      <!-- Selector de Tema (Crema, Claro, Oscuro) -->
+      <div class="theme-switcher">
+        <button class="theme-btn active" data-set-theme="crema" title="Modo Papel Crema">📜</button>
+        <button class="theme-btn" data-set-theme="claro" title="Modo Claro">☀️</button>
+        <button class="theme-btn" data-set-theme="oscuro" title="Modo Oscuro">🌙</button>
+      </div>
+    </header>
+
+    <!-- LOS TRES BOTONES DE NAVEGACIÓN (Libro, Capítulo, Versículo) -->
+    <nav class="nav-controles">
+   <div class="control-grupo dropdown-libro-wrapper">
+        <label for="btn-select-libro">Libro</label>
+        <button type="button" id="btn-select-libro" class="select-elegante btn-libro-trigger">
+          <span id="texto-libro-actual">Génesis</span>
+          <span>▾</span>
+        </button>
+        <div id="menu-libros" class="menu-libros-lista oculto"></div>
+      </div>
+
+      <div class="control-grupo">
+        <label for="select-capitulo">Capítulo</label>
+        <select id="select-capitulo" class="select-elegante"></select>
+      </div>
+
+      <div class="control-grupo">
+        <label for="select-versiculo">Versículo</label>
+        <select id="select-versiculo" class="select-elegante"></select>
+      </div>
+    </nav>
+
+    <!-- Área de Lectura -->
+    <article id="contenedor-texto" class="texto-biblico">
+      <div id="estado-carga" class="mensaje-estado">Cargando las Escrituras...</div>
+    </article>
+
+    <!-- Navegación rápida inferior entre capítulos -->
+    <footer class="bottom-nav">
+      <button id="btn-prev-cap" class="btn-nav-cap">← Anterior</button>
+      <span id="footer-info">RVR1960</span>
+      <button id="btn-next-cap" class="btn-nav-cap">Siguiente →</button>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
