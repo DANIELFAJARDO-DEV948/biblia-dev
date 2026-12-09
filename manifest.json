@@ -1,0 +1,16 @@
+{
+  "name": "Santa Biblia RVR1960",
+  "short_name": "Biblia",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4ECE1",
+  "theme_color": "#8C5A32",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "img/icono.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
