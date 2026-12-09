@@ -1,0 +1,437 @@
+:root {
+  /* Tema por defecto: Crema con Café (Libro físico) */
+  --bg-color: #F4ECE1;
+  --surface-color: #EBE0D0;
+  --text-color: #3A2A1D;
+  --text-muted: #786250;
+  --accent-color: #8C5A32;
+  --accent-hover: #6E4423;
+  --border-color: #D5C5B0;
+  --highlight-bg: rgba(140, 90, 50, 0.16);
+  --shadow: 0 4px 20px rgba(58, 42, 29, 0.08);
+}
+
+[data-theme="claro"] {
+  --bg-color: #FAF9F6;
+  --surface-color: #FFFFFF;
+  --text-color: #222222;
+  --text-muted: #666666;
+  --accent-color: #9A6B42;
+  --accent-hover: #7D5432;
+  --border-color: #E5E0D8;
+  --highlight-bg: rgba(154, 107, 66, 0.14);
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="oscuro"] {
+  --bg-color: #1A1614;
+  --surface-color: #25201D;
+  --text-color: #E8DFD5;
+  --text-muted: #A39588;
+  --accent-color: #C89666;
+  --accent-hover: #DCA978;
+  --border-color: #38302B;
+  --highlight-bg: rgba(200, 150, 102, 0.18);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Lora', Georgia, serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- PORTADA INICIAL --- */
+.portada-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: linear-gradient(145deg, #4A3222 0%, #2C1D13 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+}
+
+.portada-screen.desaparecer {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.portada-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  z-index: 1;
+}
+
+.portada-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(44,29,19,0.35) 0%, rgba(28,17,10,0.85) 100%);
+  z-index: 2;
+}
+
+.portada-content {
+  position: relative;
+  z-index: 3;
+  max-width: 420px;
+  color: #F7EFE5;
+}
+
+.portada-subtitulo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: #D8B48A;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.portada-titulo {
+  font-family: 'Cinzel', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.portada-version {
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #E2D3C1;
+}
+
+.portada-divider {
+  width: 60px;
+  height: 2px;
+  background-color: #C89666;
+  margin: 1.5rem auto;
+}
+
+.portada-dedicatoria {
+  font-size: 1rem;
+  font-style: italic;
+  color: #EDE3D7;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+.btn-principal {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #C89666;
+  color: #1F140D;
+  border: none;
+  padding: 1rem 2.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-principal:hover {
+  background-color: #D9A878;
+  transform: translateY(-2px);
+}
+
+/* --- APP PRINCIPAL --- */
+.oculto {
+  display: none;
+}
+
+.app-container {
+  max-width: 780px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background-color: var(--surface-color);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.titulo-actual {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--accent-color);
+}
+
+.icon-btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text-color);
+}
+
+.theme-switcher {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.theme-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.35rem 0.55rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  transition: all 0.2s;
+}
+
+.theme-btn.active {
+  opacity: 1;
+  background-color: var(--bg-color);
+  border-color: var(--accent-color);
+}
+
+/* --- LOS 3 CONTROLES DE NAVEGACIÓN --- */
+.nav-controles {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.65rem;
+  padding: 0.9rem 1.25rem;
+  background-color: var(--surface-color);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.control-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.control-grupo label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.select-elegante {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+
+.select-elegante:focus {
+  border-color: var(--accent-color);
+}
+
+/* --- TEXTO BÍBLICO --- */
+.texto-biblico {
+  flex: 1;
+  padding: 2rem 1.5rem 4rem;
+  font-size: 1.18rem;
+}
+
+.capitulo-header {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  color: var(--accent-color);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+}
+
+.versiculo-item {
+  margin-bottom: 0.85rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  transition: background-color 0.4s ease;
+  scroll-margin-top: 145px;
+}
+
+.versiculo-item.resaltado {
+  background-color: var(--highlight-bg);
+  border-left: 3px solid var(--accent-color);
+}
+
+.versiculo-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  vertical-align: super;
+  margin-right: 0.35rem;
+}
+
+.mensaje-estado {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 3rem 1rem;
+  font-style: italic;
+}
+
+/* --- NAVEGACIÓN INFERIOR --- */
+.bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background-color: var(--surface-color);
+  border-top: 1px solid var(--border-color);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.btn-nav-cap {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-nav-cap:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+@media (max-width: 480px) {
+  .nav-controles {
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 0.45rem;
+    padding: 0.75rem;
+  }
+  .texto-biblico {
+    padding: 1.5rem 1.1rem 3rem;
+    font-size: 1.12rem;
+  }
+}
+/* Separadores de Antiguo y Nuevo Testamento en el selector */
+.select-elegante optgroup {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--accent-color);
+  background-color: var(--surface-color);
+}
+
+.select-elegante option {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+.dropdown-libro-wrapper {
+  position: relative;
+}
+
+.btn-libro-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  text-align: left;
+}
+
+.menu-libros-lista {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 240px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin-top: 4px;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  z-index: 200;
+  padding: 0.35rem 0;
+}
+
+.menu-libros-lista.oculto {
+  display: none;
+}
+
+.separador-testamento {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--accent-color);
+  background-color: var(--bg-color);
+  padding: 0.45rem 0.85rem;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  margin-top: 0.25rem;
+}
+
+.separador-testamento:first-child {
+  margin-top: 0;
+  border-top: none;
+}
+
+.opcion-libro-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 0.5rem 0.95rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  cursor: pointer;
+  display: block;
+}
+
+.opcion-libro-item:hover {
+  background-color: var(--highlight-bg);
+  color: var(--accent-color);
+}
+
+.opcion-libro-item.activo {
+  font-weight: 700;
+  color: var(--accent-color);
+  background-color: var(--highlight-bg);
+}
